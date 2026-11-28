@@ -1,73 +1,448 @@
 # FoodWise — Hostel Food Wastage Analytics & Demand Prediction System
 
-A full-stack DBMS project built with **Node.js (Express)**, **MySQL 8.0**, and **vanilla HTML/CSS/JS**.
+A full-stack database management system designed to help hostel kitchens monitor food consumption, track wastage, analyze meal trends, and estimate future food requirements.
+
+**FoodWise** combines a Node.js and Express backend, MySQL database automation, and a responsive web-based dashboard to simplify hostel food management.
 
 ---
 
-## What This Project Does
+## Table of Contents
 
-FoodWise helps hostel food managers:
-- **Track** meals, student attendance, food prepared, and food consumed in a guided 4-step workflow
-- **Auto-calculate wastage** using MySQL triggers (`trg_calculate_wastage` + update/recalculation triggers)
-- **Audit changes** automatically across tables via `Audit_Log` triggers
-- **Analyze** wastage by meal type, daily trend, and date-range stored procedure (`sp_wastage_report`)
-- **Predict** future food demand (`GetAutoPredictions()`) and manage saved forecasts
-- **Manage records** with full create, read, edit, and delete (CRUD) support in the dashboard
+1. [Project Overview](#project-overview)
+2. [Problem Statement](#problem-statement)
+3. [Objectives](#project-objectives)
+4. [Key Features](#key-features)
+5. [Technology Stack](#technology-stack)
+6. [System Architecture](#system-architecture)
+7. [Project Structure](#project-structure)
+8. [Application Workflow](#application-workflow)
+9. [Database Design](#database-design)
+10. [Analytics and Prediction Module](#analytics-and-prediction-module)
+11. [REST API Documentation](#rest-api-documentation)
+12. [Installation and Setup](#installation-and-setup)
+13. [Testing](#testing)
+14. [Application Screenshots](#application-screenshots)
+15. [Future Enhancements](#future-enhancements)
+16. [Acknowledgements](#acknowledgements)
+17. [Author](#author)
+
+---
+
+## Project Overview
+
+FoodWise is a hostel food management and wastage analytics system that provides a centralized platform for recording meal information, monitoring student attendance, tracking food preparation and consumption, and analyzing food wastage.
+
+The system uses MySQL triggers to automatically calculate food wastage whenever food preparation or consumption records are updated.
+
+It also provides analytical reports, historical trend analysis, demand estimation, and audit logging to support better food management decisions.
+
+## Problem Statement
+
+Food wastage is a common challenge in hostel kitchens and institutional dining facilities.
+
+Traditional manual record-keeping makes it difficult to:
+
+- Maintain accurate records of food prepared and consumed.
+- Estimate food requirements based on student attendance.
+- Monitor daily and meal-wise food wastage.
+- Identify recurring wastage patterns.
+- Maintain a reliable history of database changes.
+
+FoodWise addresses these challenges through database automation, centralized record management, and analytical reporting.
+
+## Project Objectives
+
+- Develop a centralized hostel food management system.
+- Automate food wastage calculations using MySQL triggers.
+- Maintain meal-wise student attendance records.
+- Analyze food wastage across different meal categories.
+- Generate historical and date-range-based reports.
+- Estimate future food requirements using historical data.
+- Maintain audit records of important database operations.
+
+---
+
+## Key Features
+
+### 1. Dashboard
+
+- Overview of total meals recorded.
+- Total food wastage statistics.
+- Average wastage per student.
+- Total wastage log entries.
+- Recent meal records.
+- Average attendance by meal type.
+
+### 2. Meal Management
+
+- Create and manage meal records.
+- Record breakfast, lunch, and dinner.
+- Edit and delete existing meal records.
+- View historical meal information.
+
+### 3. Attendance Management
+
+- Record the number of students attending each meal.
+- Maintain meal-wise attendance information.
+- View average, minimum, and maximum attendance.
+
+### 4. Food Preparation and Consumption Tracking
+
+- Record food prepared in kilograms.
+- Record food consumed in kilograms.
+- Automatically synchronize wastage records through database triggers.
+
+### 5. Automated Wastage Calculation
+
+- Calculate food wastage automatically.
+- Maintain synchronized wastage records.
+- Prevent negative wastage values through the implemented calculation logic.
+
+### 6. Wastage Analytics
+
+- View overall wastage statistics.
+- Analyze wastage by meal type.
+- Monitor daily wastage trends.
+- Generate reports for selected date ranges.
+
+### 7. Demand Prediction
+
+- Generate automatic demand estimates using the database prediction procedure.
+- Record manual or generated predictions.
+- View and manage saved predictions.
+
+### 8. Audit Logging
+
+- Automatically record supported database operations.
+- Maintain information about affected tables and records.
+- View recent audit log entries.
+
+### 9. Record Management
+
+- Create, read, update, and delete supported records.
+- Manage meal and prediction information through the dashboard.
+
+---
+
+## Technology Stack
+
+| Component                 | Technology                                       |
+| ------------------------- | ------------------------------------------------ |
+| Frontend                  | HTML5, CSS3, Vanilla JavaScript                  |
+| Backend                   | Node.js                                          |
+| Web Framework             | Express.js                                       |
+| Database                  | MySQL 8.0                                        |
+| Database Driver           | mysql2                                           |
+| Environment Configuration | dotenv                                           |
+| API Architecture          | REST API                                         |
+| Development Tools         | Visual Studio Code, MySQL Workbench, Git, GitHub |
+
+---
+
+## System Architecture
+
+FoodWise follows a three-layer architecture.
+
+1. **Presentation Layer:** Provides the web dashboard and user interface.
+2. **Application Layer:** Handles HTTP requests, validation, and business operations using Node.js and Express.
+3. **Database Layer:** Stores application data and performs automated operations through MySQL triggers, views, and stored procedures.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User] --> B[Web Dashboard]
+    B --> C[HTML CSS JavaScript]
+    C --> D[Express.js REST API]
+    D --> E[Input Validation]
+    E --> F[MySQL Database]
+
+    F --> G[Tables]
+    F --> H[Triggers]
+    F --> I[Views]
+    F --> J[Stored Procedures]
+
+    H --> K[Automatic Wastage Calculation]
+    H --> L[Audit Logging]
+
+    I --> M[Analytics and Reports]
+    J --> N[Demand Predictions]
+
+    M --> B
+    N --> B
+```
 
 ---
 
 ## Project Structure
 
-```
+```text
 foodwise/
 │
-├── server.js              ← Express entrypoint & /health check
-├── package.json           ← Dependencies & npm scripts (start, dev, check, test)
-├── .env.example           ← Environment variable template
+├── server.js
+├── package.json
+├── package-lock.json
+├── .env.example
 │
 ├── db/
-│   ├── schema.sql         ← Database setup (tables, triggers, views, procedures, seed data)
-│   └── connection.js      ← MySQL connection pool (dotenv-configured)
+│   ├── schema.sql
+│   └── connection.js
 │
 ├── utils/
-│   └── validators.js      ← Shared input validation & DB lookup helpers
+│   └── validators.js
 │
 ├── routes/
-│   ├── meals.js           ← GET/POST /meals, GET/PUT/DELETE /meals/:id
-│   ├── attendance.js      ← GET /attendance, GET /attendance/avg, POST /attendance
-│   ├── food.js            ← POST /food/prepared, POST /food/consumed (+ aliases)
-│   ├── wastage.js         ← GET /wastage, /summary, /trend, /stats, /audit, POST /report
-│   └── predictions.js     ← GET /predictions/auto, GET/POST /predictions, PUT/DELETE /predictions/:id
+│   ├── meals.js
+│   ├── attendance.js
+│   ├── food.js
+│   ├── wastage.js
+│   └── predictions.js
 │
 ├── public/
-│   └── index.html         ← Single-page dashboard & analytics UI
+│   └── index.html
 │
 └── tests/
-    ├── validators.test.js ← Unit tests for input validators
-    ├── schema.test.js     ← SQL schema & constraint verification
-    └── routes.test.js     ← Route & UI contract tests
+    ├── validators.test.js
+    ├── schema.test.js
+    └── routes.test.js
 ```
 
 ---
 
-## Setup & Run Instructions
+## Application Workflow
 
-### Step 1: Prerequisites
-- [Node.js](https://nodejs.org) (v18+ recommended; v22 verified)
-- [MySQL](https://dev.mysql.com/downloads/) (v8.0+)
+FoodWise provides a guided four-step workflow for recording meal information.
 
-### Step 2: Set Up the Database
-Run `db/schema.sql` in MySQL (CLI or MySQL Workbench):
-```sql
-source /path/to/foodwise/db/schema.sql
+### Step 1: Create Meal
+
+The user selects:
+
+- Meal date
+- Meal type (Breakfast, Lunch, or Dinner)
+
+A new meal record is created in the database.
+
+### Step 2: Record Attendance
+
+The number of students attending the selected meal is recorded and associated with the meal ID.
+
+### Step 3: Record Food Data
+
+The user enters:
+
+- Quantity of food prepared (kg).
+- Quantity of food consumed (kg).
+
+### Step 4: Automatic Wastage Calculation
+
+MySQL triggers automatically calculate the wastage:
+
+**Formula:**
+
+```text
+Food Wastage = Food Prepared - Food Consumed
 ```
-This creates `foodwise_db` with all 7 tables, wastage & audit triggers, 3 views, 2 stored procedures, and sample seed data.
 
-### Step 3: Configure Environment Variables
-Copy `.env.example` to `.env` and fill in your MySQL credentials:
+The implemented calculation prevents negative wastage values.
+
+The resulting information is stored in the `Wastage_Log` table and becomes available for analytics and reporting.
+
+---
+
+## Database Design
+
+The project uses MySQL 8.0 as its relational database management system.
+
+It contains seven main tables.
+
+### Database Tables
+
+| Table           | Purpose                                            |
+| --------------- | -------------------------------------------------- |
+| `Meal`          | Stores meal dates and meal types.                  |
+| `Attendance`    | Stores the number of students attending each meal. |
+| `Food_Prepared` | Stores the quantity of food prepared.              |
+| `Food_Consumed` | Stores the quantity of food consumed.              |
+| `Wastage_Log`   | Stores calculated food wastage records.            |
+| `Prediction`    | Stores generated and manually entered predictions. |
+| `Audit_Log`     | Maintains records of database operations.          |
+
+### Important Database Constraints
+
+- Primary keys uniquely identify records.
+- Foreign keys maintain relationships between related tables.
+- Unique constraints enforce one-to-one meal associations in attendance, preparation, consumption, and wastage records.
+- The `Meal` table uses a unique combination of `meal_date` and `meal_type`.
+
+### Database Views
+
+FoodWise uses three SQL views for analytical operations.
+
+| View                 | Purpose                                   |
+| -------------------- | ----------------------------------------- |
+| `vw_meal_summary`    | Provides summarized meal information.     |
+| `vw_wastage_by_type` | Groups food wastage by meal type.         |
+| `vw_daily_trend`     | Provides daily wastage trend information. |
+
+### Database Triggers
+
+MySQL triggers automate important database operations.
+
+**Wastage calculation triggers:**
+
+- `trg_calculate_wastage`
+- Additional insert, update, and delete synchronization triggers for food preparation, consumption, and wastage records.
+
+**Audit logging triggers:**
+
+- `trg_audit_*` triggers record supported database changes in the `Audit_Log` table.
+
+These triggers reduce the need for manual wastage calculations and help maintain consistent database records.
+
+### Stored Procedures
+
+| Stored Procedure                                     | Purpose                                                                          |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `GetAutoPredictions()`                               | Generates automatic food demand estimates using historical database information. |
+| `sp_wastage_report(start_date, end_date, hostel_id)` | Generates wastage reports for the specified parameters.                          |
+
+---
+
+## Analytics and Prediction Module
+
+### Wastage Analytics
+
+The analytics module helps users understand food wastage patterns through:
+
+- Overall wastage statistics.
+- Meal-type-based comparisons.
+- Daily wastage trends.
+- Date-range reports.
+- Average, minimum, and maximum student attendance.
+
+### Demand Prediction
+
+FoodWise includes a database-driven prediction module using the `GetAutoPredictions()` stored procedure.
+
+The procedure uses historical database information to generate automatic food demand estimates.
+
+The system also supports manually entered or generated predictions and allows users to manage saved prediction records.
+
+**Note:** The current prediction functionality is based on database-driven historical estimation. It should not be confused with a separately trained machine learning model.
+
+---
+
+## REST API Documentation
+
+The backend exposes REST API endpoints through Express.js.
+
+### Health Check
+
+| Method | Endpoint  | Description                           |
+| ------ | --------- | ------------------------------------- |
+| GET    | `/health` | Checks server and MySQL connectivity. |
+
+### Meal Management
+
+| Method | Endpoint     | Description                 |
+| ------ | ------------ | --------------------------- |
+| GET    | `/meals`     | Retrieves all meal records. |
+| GET    | `/meals/:id` | Retrieves a specific meal.  |
+| POST   | `/meals`     | Creates a new meal.         |
+| PUT    | `/meals/:id` | Updates an existing meal.   |
+| DELETE | `/meals/:id` | Deletes a meal.             |
+
+### Attendance Management
+
+| Method | Endpoint          | Description                                   |
+| ------ | ----------------- | --------------------------------------------- |
+| GET    | `/attendance`     | Retrieves attendance records.                 |
+| GET    | `/attendance/avg` | Retrieves attendance statistics by meal type. |
+| POST   | `/attendance`     | Records or updates attendance.                |
+
+### Food Management
+
+| Method | Endpoint         | Description                        |
+| ------ | ---------------- | ---------------------------------- |
+| POST   | `/food/prepared` | Records food preparation quantity. |
+| POST   | `/food/consumed` | Records food consumption quantity. |
+
+### Wastage Management and Analytics
+
+| Method | Endpoint           | Description                            |
+| ------ | ------------------ | -------------------------------------- |
+| GET    | `/wastage`         | Retrieves wastage records.             |
+| GET    | `/wastage/summary` | Retrieves meal-type wastage summaries. |
+| GET    | `/wastage/trend`   | Retrieves daily wastage trends.        |
+| GET    | `/wastage/stats`   | Retrieves dashboard statistics.        |
+| POST   | `/wastage/report`  | Generates a date-range wastage report. |
+| GET    | `/wastage/audit`   | Retrieves recent audit log records.    |
+
+### Prediction Management
+
+| Method | Endpoint            | Description                           |
+| ------ | ------------------- | ------------------------------------- |
+| GET    | `/predictions/auto` | Generates automatic demand estimates. |
+| GET    | `/predictions`      | Retrieves saved predictions.          |
+| POST   | `/predictions`      | Saves a prediction.                   |
+| PUT    | `/predictions/:id`  | Updates a saved prediction.           |
+| DELETE | `/predictions/:id`  | Deletes a saved prediction.           |
+
+---
+
+## Installation and Setup
+
+Follow these instructions to run FoodWise locally.
+
+### Prerequisites
+
+Install the following software:
+
+- [Node.js](https://nodejs.org/) (v18 or later recommended)
+- [MySQL Community Server 8.0](https://dev.mysql.com/downloads/mysql/)
+- [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
+- [Visual Studio Code](https://code.visualstudio.com/)
+
+### Step 1: Clone the Repository
+
 ```bash
-cp .env.example .env
+git clone https://github.com/ram-labs1/foodwise-intelligent-food-management.git
 ```
+
+Navigate to the project directory:
+
+```bash
+cd foodwise-intelligent-food-management
+```
+
+### Step 2: Create the Database
+
+Open MySQL Workbench or MySQL Command Line Client and execute:
+
+```sql
+CREATE DATABASE foodwise_db;
+```
+
+### Step 3: Import the Database Schema
+
+Import the SQL schema from the project directory.
+
+Using MySQL Command Line:
+
+```bash
+mysql -u root -p foodwise_db < db/schema.sql
+```
+
+Alternatively, open `db/schema.sql` in MySQL Workbench and execute it after selecting the `foodwise_db` database.
+
+The schema contains the database tables, triggers, views, stored procedures, and sample data.
+
+### Step 4: Configure Environment Variables
+
+Create a `.env` file in the root project directory using `.env.example` as the template.
+
+Example configuration:
+
 ```env
 PORT=3000
 DB_HOST=localhost
@@ -76,74 +451,149 @@ DB_PASS=your_password
 DB_NAME=foodwise_db
 ```
 
-### Step 4: Install Packages & Verify
+Replace `your_password` with your actual MySQL password.
+
+Do not upload your `.env` file or database credentials to GitHub.
+
+### Step 5: Install Dependencies
+
 ```bash
 npm install
+```
+
+### Step 6: Run Project Checks
+
+```bash
 npm run check
 npm test
 ```
 
-### Step 5: Start the Server
+### Step 7: Start the Application
+
 ```bash
 npm start
 ```
-Visit **http://localhost:3000**.
+
+For development mode, if configured:
+
+```bash
+npm run dev
+```
+
+### Step 8: Open the Application
+
+Open your browser and visit:
+
+```text
+http://localhost:3000
+```
+
+The FoodWise dashboard should now be accessible.
 
 ---
 
-## API Endpoints (REST API)
+## Testing
 
-| Method | URL | Description |
-|--------|-----|-------------|
-| GET | `/health` | Server and MySQL connectivity check |
-| GET | `/meals` | List all meals from `vw_meal_summary` |
-| GET | `/meals/:id` | Fetch a single meal summary |
-| POST | `/meals` | Create a meal (`meal_date`, `meal_type`) |
-| PUT | `/meals/:id` | Update a meal's date or type |
-| DELETE | `/meals/:id` | Delete a meal (cascades child logs) |
-| GET | `/attendance` | List attendance records with meal info |
-| GET | `/attendance/avg` | Average, min, max attendance by `meal_type` |
-| POST | `/attendance` | Record or update attendance for a `meal_id` |
-| POST | `/food/prepared` | Record or update prepared quantity (kg) |
-| POST | `/food/consumed` | Record or update consumed quantity (triggers wastage) |
-| GET | `/wastage` | Full wastage log from `vw_meal_summary` |
-| GET | `/wastage/summary` | Meal-type summary from `vw_wastage_by_type` |
-| GET | `/wastage/trend` | Daily wastage totals from `vw_daily_trend` |
-| GET | `/wastage/stats` | Overall dashboard KPIs |
-| POST | `/wastage/report` | Date-range report via `sp_wastage_report` |
-| GET | `/wastage/audit` | Latest 50 rows from `Audit_Log` |
-| GET | `/predictions/auto` | Smart demand predictions via `GetAutoPredictions()` |
-| GET | `/predictions` | List saved predictions |
-| POST | `/predictions` | Save a manual or generated prediction |
-| PUT | `/predictions/:id` | Update a saved prediction |
-| DELETE | `/predictions/:id` | Delete a saved prediction |
+The project includes automated tests for different application components.
 
----
+| Test File            | Purpose                                     |
+| -------------------- | ------------------------------------------- |
+| `validators.test.js` | Tests input validation functionality.       |
+| `schema.test.js`     | Checks SQL schema and database constraints. |
+| `routes.test.js`     | Tests route and user-interface contracts.   |
 
-## Database Design
+### Available Commands
 
-### Tables (1:1 per Meal enforced on child logs)
-- `Meal` (`meal_id`, `meal_date`, `meal_type`, `created_at`, unique `(meal_date, meal_type)`)
-- `Attendance` (`attendance_id`, unique `meal_id`, `students_present`)
-- `Food_Prepared` (`prepared_id`, unique `meal_id`, `quantity_prepared_kg`)
-- `Food_Consumed` (`consumed_id`, unique `meal_id`, `quantity_consumed_kg`)
-- `Wastage_Log` (`wastage_id`, unique `meal_id`, `wastage_kg`, `recorded_time`)
-- `Prediction` (`prediction_id`, `prediction_date`, `meal_type`, `predicted_students`, `standard_estimate_kg`, `historical_avg_kg`, `suggested_quantity_kg`, `created_at`)
-- `Audit_Log` (`audit_id`, `table_name`, `action`, `record_id`, `changed_by`, `changed_at`)
+```bash
+npm run check
+```
 
-### Views, Triggers & Stored Procedures
-- **Triggers**: `trg_calculate_wastage` (+ insert/update/delete sync triggers between `Food_Prepared`, `Food_Consumed`, and `Wastage_Log`) and `trg_audit_*` triggers populating `Audit_Log`.
-- **Views**: `vw_meal_summary`, `vw_wastage_by_type`, `vw_daily_trend`.
-- **Stored Procedures**: `GetAutoPredictions()`, `sp_wastage_report(start_date, end_date, hostel_id)`.
+Checks JavaScript syntax.
+
+```bash
+npm test
+```
+
+Runs the automated test suite.
+
+Manual testing is also used to verify application workflows, database operations, automatic wastage calculation, and dashboard functionality.
 
 ---
 
-## Tech Stack
-- **Backend:** Node.js, Express.js
-- **Database:** MySQL 8.0 (`mysql2`, raw SQL)
-- **Frontend:** HTML5, CSS3, Vanilla JavaScript
+## Application Screenshots
+
+Screenshots of the application can be added here to demonstrate the actual user interface.
+
+### 1. Dashboard
+
+Overview of meal records, total wastage, average wastage per student, and attendance statistics.
+
+
+
+### 2. Add and Log Meals
+
+Four-step workflow for creating meals, recording attendance, and entering food preparation and consumption details.
+
+
+
+### 3. Wastage Report
+
+Analytical view of food wastage, meal-wise comparisons, and historical reporting.
+
+
+
+### 4. Predictions
+
+Interface for generating and managing food demand estimates.
+
+
+
+### 5. Audit Log
+
+View of recorded database operations and changes.
+
+
+
+*Replace these placeholder image paths with actual screenshots added to the repository.*
 
 ---
 
-## Authors
-Navjot Singh, Shaina Gera, Moksh
+## Future Enhancements
+
+The following improvements can be considered for future development:
+
+- Integration of machine learning models for more advanced food demand prediction.
+- Interactive visual analytics and additional reporting options.
+- Role-based authentication for administrators and kitchen staff.
+- Multi-hostel support with centralized reporting.
+- Exporting reports to PDF and Excel.
+- Automated alerts for unusually high food wastage.
+- Cloud deployment and centralized database hosting.
+
+---
+
+## Acknowledgements
+
+This repository is an extended and customized version of an existing FoodWise project.
+
+Original project contributors:
+
+- Navjot Singh
+- Shaina Gera
+- Moksh
+
+Their original work is acknowledged. Please refer to the repository's existing licence and attribution information for applicable usage terms.
+
+---
+
+## Author
+
+**Ram Chaturvedi**
+
+B.Tech Computer Science and Engineering
+
+GitHub: [ram-labs1](https://github.com/ram-labs1)
+
+---
+
+**FoodWise — Making Hostel Food Management More Efficient Through Database Automation and Analytics.**
