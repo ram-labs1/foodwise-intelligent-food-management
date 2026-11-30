@@ -12,16 +12,16 @@ A full-stack database management system designed to help hostel kitchens monitor
 2. [Problem Statement](#problem-statement)
 3. [Objectives](#project-objectives)
 4. [Key Features](#key-features)
-5. [Technology Stack](#technology-stack)
-6. [System Architecture](#system-architecture)
-7. [Project Structure](#project-structure)
-8. [Application Workflow](#application-workflow)
-9. [Database Design](#database-design)
-10. [Analytics and Prediction Module](#analytics-and-prediction-module)
-11. [REST API Documentation](#rest-api-documentation)
-12. [Installation and Setup](#installation-and-setup)
-13. [Testing](#testing)
-14. [Application Screenshots](#application-screenshots)
+5. [Application Screenshots](#application-screenshots)
+6. [Technology Stack](#technology-stack)
+7. [System Architecture](#system-architecture)
+8. [Project Structure](#project-structure)
+9. [Application Workflow](#application-workflow)
+10. [Database Design](#database-design)
+11. [Analytics and Prediction Module](#analytics-and-prediction-module)
+12. [REST API Documentation](#rest-api-documentation)
+13. [Installation and Setup](#installation-and-setup)
+14. [Testing](#testing)
 15. [Future Enhancements](#future-enhancements)
 16. [Acknowledgements](#acknowledgements)
 17. [Author](#author)
@@ -121,6 +121,40 @@ FoodWise addresses these challenges through database automation, centralized rec
 
 - Create, read, update, and delete supported records.
 - Manage meal and prediction information through the dashboard.
+
+---
+
+## Application Screenshots
+
+### Dashboard
+
+![FoodWise dashboard](screenshots/dashboard.png)
+
+The dashboard summarizes meal records, food wastage, average wastage per student, and attendance statistics.
+
+### Add & Log — Meal Data Entry
+
+![FoodWise meal data entry](screenshots/add-log.png)
+
+This screen demonstrates the workflow for creating meals, recording attendance, and entering food preparation and consumption details.
+
+### Wastage Report & Analytics
+
+![FoodWise wastage report and analytics](screenshots/wastage-report.png)
+
+The report presents food wastage analytics, including meal-wise comparisons and historical reporting.
+
+### Demand Prediction
+
+![FoodWise demand prediction](screenshots/predictions.png)
+
+This screen shows the interface for generating and managing food demand estimates.
+
+### Database Audit Log
+
+![FoodWise database audit log](screenshots/audit-log.png)
+
+The audit log displays recorded database operations and changes.
 
 ---
 
@@ -517,44 +551,6 @@ npm test
 Runs the automated test suite.
 
 Manual testing is also used to verify application workflows, database operations, automatic wastage calculation, and dashboard functionality.
-
----
-
-## Application Screenshots
-
-Screenshots of the application can be added here to demonstrate the actual user interface.
-
-### 1. Dashboard
-
-Overview of meal records, total wastage, average wastage per student, and attendance statistics.
-
-
-
-### 2. Add and Log Meals
-
-Four-step workflow for creating meals, recording attendance, and entering food preparation and consumption details.
-
-
-
-### 3. Wastage Report
-
-Analytical view of food wastage, meal-wise comparisons, and historical reporting.
-
-
-
-### 4. Predictions
-
-Interface for generating and managing food demand estimates.
-
-
-
-### 5. Audit Log
-
-View of recorded database operations and changes.
-
-
-
-*Replace these placeholder image paths with actual screenshots added to the repository.*
 
 ---
 
